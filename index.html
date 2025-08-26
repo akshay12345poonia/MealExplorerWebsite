@@ -1,0 +1,43 @@
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TheMealDB Explorer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>TheMealDB Explorer</h1>
+<div class="controls" style="margin-left:18px">
+<div class="search-wrap">
+<input id="search" type="search" placeholder="Search for a meal..." autocomplete="off">
+<div id="suggestions" class="suggestions" style="display:none"></div>
+</div>
+<select id="category">
+<option value="all">All Categories</option>
+</select>
+<select id="sort">
+<option value="name-asc">Sort: Name A → Z</option>
+<option value="name-desc">Sort: Name Z → A</option>
+</select>
+</div>
+</header>
+
+
+<main>
+<div id="results" class="grid"></div>
+<div class="footer">
+<div class="note" id="summary">Showing 0 meals</div>
+<div class="pager" id="pager"></div>
+</div>
+</main>
+</div>
+
+
+<div id="loader" class="loader-wrap" style="display:none"><div class="spinner"></div></div>
+
+
+<script src="app.js"></script>
+</body>
+</html>

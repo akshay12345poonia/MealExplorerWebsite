@@ -1,0 +1,49 @@
+:root{
+--bg:#f3f6f9; --card:#fff; --muted:#6b7280; --accent:#ffb84d;
+--radius:14px; --gap:18px; --container:1200px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:var(--bg);color:#0f172a}
+.wrap{max-width:var(--container);margin:28px auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+header h1{font-size:2rem;margin:0;text-align:center;flex:1}
+
+
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:220px}
+input[type="search"]{width:100%;padding:12px 14px;border-radius:999px;border:1px solid #e6e9ef;background:#fff;box-shadow:0 1px 0 rgba(15,23,42,0.02)}
+select{padding:10px 12px;border-radius:10px;border:1px solid #e6e9ef;background:#fff}
+
+
+.suggestions{position:absolute;left:0;right:0;top:46px;background:var(--card);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,0.08);max-height:240px;overflow:auto;border:1px solid #eef2f7;z-index:40}
+.suggestion{padding:8px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.suggestion:last-child{border-bottom:0}
+.suggestion:hover{background:#f8fafc}
+
+
+main{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border-radius:14px;padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+.thumb{width:100%;aspect-ratio:16/11;object-fit:cover;display:block}
+.meta{padding:12px}
+.meta h3{margin:0 0 6px;font-size:1.05rem}
+.meta p{margin:0;color:var(--muted);font-size:0.9rem}
+
+
+.footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.pager{display:flex;gap:8px;align-items:center}
+.btn{padding:8px 12px;border-radius:8px;border:0;background:#fff;box-shadow:0 1px 0 rgba(15,23,42,0.03);cursor:pointer}
+.btn.active{background:var(--accent);color:#fff}
+
+
+.loader-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,20,0.08);z-index:60;backdrop-filter:blur(2px)}
+.spinner{width:64px;height:64px;border-radius:50%;border:8px solid rgba(0,0,0,0.08);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+.note{color:var(--muted);font-size:0.9rem}
+
+
+/* responsive */
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){header{flex-direction:column;align-items:stretch} .grid{grid-template-columns:1fr} .controls{flex-direction:column}}
